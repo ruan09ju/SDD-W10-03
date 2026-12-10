@@ -63,4 +63,7 @@ def test_claim_blank_claimer_keeps_item_claimable(sample_db, claimer):
     # 之後用正確姓名認領，仍應成功，代表 1 號還是「待認領」
     assert service.claim(sample_db, 1, "王小明")["ok"] is True
 
+
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
+def test_w12_count_waiting(sample_db):
+    assert service.count_waiting(sample_db) == 3

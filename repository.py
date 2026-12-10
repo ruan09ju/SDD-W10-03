@@ -110,7 +110,6 @@ def category_stats(db_path):
         rows = conn.execute("""
             SELECT c.name,
                    COUNT(i.id),
-                   COUNT(CASE WHEN i.status = '待認領' THEN 1 END)
                    COUNT(CASE WHEN i.status = '待認領' THEN 1 END),
                    COUNT(CASE WHEN i.status = '已認領' THEN 1 END)
             FROM categories c
